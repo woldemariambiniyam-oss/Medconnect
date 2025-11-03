@@ -1,0 +1,49 @@
+IMPORTANT: Environment Configuration Required
+
+Before running the project, you need to create a .env file in the root directory with the following content:
+
+# Server Configuration
+PORT=3000
+NODE_ENV=development
+
+# Database Configuration (UPDATE THESE WITH YOUR MySQL CREDENTIALS)
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=your_mysql_password
+DB_NAME=medconnect_db
+DB_PORT=3306
+
+# JWT Configuration
+JWT_SECRET=medconnect_super_secret_jwt_key_change_in_production_12345
+JWT_EXPIRE=7d
+
+# Email Configuration (UPDATE WITH YOUR EMAIL CREDENTIALS)
+EMAIL_HOST=smtp.gmail.com
+EMAIL_PORT=587
+EMAIL_USER=your_email@gmail.com
+EMAIL_PASS=your_app_password
+EMAIL_FROM=MedConnect <noreply@medconnect.com>
+
+# Chapa Payment Gateway (UPDATE WITH YOUR CHAPA KEYS)
+CHAPA_SECRET_KEY=your_chapa_secret_key
+CHAPA_PUBLIC_KEY=your_chapa_public_key
+CHAPA_BASE_URL=https://api.chapa.co/v1
+
+# Frontend URL
+FRONTEND_URL=http://localhost:3001
+
+# API Version
+API_VERSION=v1
+
+IMPORTANT STEPS:
+1. Create a MySQL database named 'medconnect_db'
+2. Update DB_USER and DB_PASSWORD in .env file
+3. Update email credentials if you want email notifications
+4. Update Chapa keys if you want payment integration
+
+To create the database:
+mysql -u root -p
+CREATE DATABASE medconnect_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+The backend will automatically create tables when you start the server (if sync is enabled).
+
